@@ -12,6 +12,6 @@ public record UserResponseDto (
     
     String email,
 
-    Boolean enabled
+    boolean enabled
 ) {
 }

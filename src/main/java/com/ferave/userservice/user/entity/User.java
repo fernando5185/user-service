@@ -28,6 +28,7 @@ public class User {
 
     @Column (
         name = "keycloak_id",
+        nullable = false,
         unique = true,
         length = 36
     )
@@ -51,5 +52,5 @@ public class User {
     @Column(
         nullable = false
     )
-    private Boolean enabled = true;
+    private boolean enabled = true;
 }

@@ -8,7 +8,7 @@ public record UserIdentityResponseDto(
     
     String email,
 
-    Boolean enabled
+    boolean enabled
 ) {
 
 }

@@ -15,10 +15,7 @@ public record UserRequestDto (
     String username, 
     
     @Email 
-    @Pattern ( 
-        regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",  
-        message = "The email format isn't valid" 
-    )
+    @NotBlank
     @Size (max = 250)
     String email
 ) {

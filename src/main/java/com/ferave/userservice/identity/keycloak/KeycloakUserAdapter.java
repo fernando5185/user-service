@@ -15,7 +15,6 @@ import com.ferave.userservice.identity.keycloak.mapper.KeycloakUserMapper;
 import com.ferave.userservice.identity.port.UserIdentityProvider;
 import com.ferave.userservice.shared.exceptions.integration.KeycloakIntegrationException;
 
-import jakarta.transaction.Transactional;
 import jakarta.ws.rs.core.Response;
 
 @Service 
@@ -37,7 +36,6 @@ public class KeycloakUserAdapter implements UserIdentityProvider {
     private String realm;
 
     @Override
-    @Transactional 
     public UserIdentityResponseDto saveUserIdentity(UserIdentityRequestDto userIdentityRequest) {
         UserRepresentation userRepresentation = new UserRepresentation();
 
@@ -78,7 +76,6 @@ public class KeycloakUserAdapter implements UserIdentityProvider {
     }
 
     @Override
-    @Transactional 
     public void deleteUserIdentityById(String keycloakId) {
         userResource().get(keycloakId).remove();
     }

@@ -21,6 +21,6 @@ public record UserUpdateDto(
     @Size (max = 250)
     String email, 
      
-    Boolean enabled
+    boolean enabled
 ) {
 }
