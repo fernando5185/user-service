@@ -3,8 +3,9 @@ package com.ferave.userservice.application.user.port.out;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.ferave.userservice.application.user.common.PageQuery;
-import com.ferave.userservice.application.user.common.PageResult;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.ferave.userservice.domain.model.User;
 
 public interface UserRepositoryPort {
@@ -17,8 +18,14 @@ public interface UserRepositoryPort {
 
     Optional<User> findById(UUID id);
 
-    PageResult<User> findAll(PageQuery query);
+    Page<User> findAll(Pageable pageable);
 
     void deleteById(UUID id);
+
+    void update(User user);
+
+    boolean existsByEmailAndIdNot(
+            String email,
+            UUID id);
 
 }

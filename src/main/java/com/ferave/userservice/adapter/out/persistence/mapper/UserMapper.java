@@ -10,7 +10,7 @@ import org.springframework.data.domain.Page;
 import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
 import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
 import com.ferave.userservice.adapter.in.rest.dto.UserUpdateDto;
-import com.ferave.userservice.adapter.out.persistence.entity.UserJpaEntity;
+import com.ferave.userservice.domain.model.User;
 
 @Mapper(componentModel = "spring", 
     nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
@@ -21,17 +21,17 @@ public interface UserMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "enabled", constant = "true")
     @Mapping(target = "keycloakId", ignore = true)
-    UserJpaEntity toEntity(UserRequestDto userRequestDto);
+    User toEntity(UserRequestDto userRequestDto);
 
-    UserResponseDto toDto(UserJpaEntity user);
+    UserResponseDto toDto(User user);
 
-    default Page<UserResponseDto> toDtoList(Page<UserJpaEntity> users) {
+    default Page<UserResponseDto> toDtoList(Page<User> users) {
         return users.map(this::toDto);
     };
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "keycloakId", ignore = true)
-    void updateUser(UserUpdateDto updateDto, @MappingTarget UserJpaEntity entity);
+    void updateUser(UserUpdateDto updateDto, @MappingTarget User entity);
 
 }
  

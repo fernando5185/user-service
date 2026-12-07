@@ -4,26 +4,25 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.ferave.userservice.adapter.out.persistence.entity.UserJpaEntity;
-import com.ferave.userservice.adapter.out.persistence.repository.UserJpaRepository;
 import com.ferave.userservice.application.user.port.in.DeleteUserUseCase;
+import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.exception.ResourceNotFoundException;
+import com.ferave.userservice.domain.model.User;
 
 @Service 
 public class DeleteUserService implements DeleteUserUseCase {
 
-    private final UserJpaRepository springDataUserRepository;
+    private final UserRepositoryPort userRepositoryPort;
 
-    public DeleteUserService(UserJpaRepository springDataUserRepository) {
-        this.springDataUserRepository = springDataUserRepository;
+    public DeleteUserService(UserRepositoryPort userRepositoryPort) {
+        this.userRepositoryPort = userRepositoryPort;
     }
 
     @Override
     public void deleteUserById(UUID id) {
-        UserJpaEntity exitsingUser = springDataUserRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("User with id " + id + " not found"));
-        springDataUserRepository
-            .delete(exitsingUser);
+        User exitsingUser = userRepositoryPort.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+        userRepositoryPort.deleteById(exitsingUser.getId());
     }
 
 }

@@ -7,28 +7,28 @@ import org.springframework.stereotype.Service;
 
 import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
 import com.ferave.userservice.adapter.in.rest.dto.UserUpdateDto;
-import com.ferave.userservice.adapter.out.persistence.entity.UserJpaEntity;
 import com.ferave.userservice.adapter.out.persistence.mapper.UserMapper;
-import com.ferave.userservice.adapter.out.persistence.repository.UserJpaRepository;
 import com.ferave.userservice.application.user.port.in.UpdateUserUseCase;
+import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
 import com.ferave.userservice.domain.exception.ResourceNotFoundException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
+import com.ferave.userservice.domain.model.User;
 
 @Service 
 public class UpdateUserService implements UpdateUserUseCase {
 
-    private final UserJpaRepository springDataUserRepository;
+    private final UserRepositoryPort userRepositoryPort;
     private final UserMapper userMapper;
 
-    public UpdateUserService(UserJpaRepository springDataUserRepository, UserMapper userMapper) {
-        this.springDataUserRepository = springDataUserRepository;
+    public UpdateUserService(UserRepositoryPort userRepositoryPort, UserMapper userMapper) {
+        this.userRepositoryPort = userRepositoryPort;
         this.userMapper = userMapper;
     }
 
     @Override
     public UserResponseDto updateUser(UserUpdateDto userUpdateDto, UUID id) {
-        UserJpaEntity existingUser = springDataUserRepository.findById(id)
+        User existingUser = userRepositoryPort.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("User with id " + id + " not found"));
 
         validateEmail(userUpdateDto, existingUser);
@@ -37,31 +37,31 @@ public class UpdateUserService implements UpdateUserUseCase {
 
         userMapper.updateUser(userUpdateDto, existingUser);
 
-        UserJpaEntity updateUser = springDataUserRepository.save(existingUser);
+        User updateUser = userRepositoryPort.save(existingUser);
 
         return userMapper.toDto(updateUser);
     }
 
-    private void validateEmail(UserUpdateDto userUpdateDto, UserJpaEntity existingUser) {
+    private void validateEmail(UserUpdateDto userUpdateDto, User existingUser) {
         if (userUpdateDto.email() == null || 
                 userUpdateDto.email().equals(existingUser.getEmail())){
             return;
         }
 
-        if (springDataUserRepository.existsByEmailAndIdNot(userUpdateDto.email(), existingUser.getId())) {
+        if (userRepositoryPort.existsByEmailAndIdNot(userUpdateDto.email(), existingUser.getId())) {
             throw new EmailAlreadyExistsException(
                 "Email " + userUpdateDto.email() + " already exists"
             );
         }
     }
 
-    private void validateUserName(UserUpdateDto userUpdateDto, UserJpaEntity existingUser) {
+    private void validateUserName(UserUpdateDto userUpdateDto, User existingUser) {
         if (userUpdateDto.username() == null || 
             Objects.equals(userUpdateDto.username(), existingUser.getUsername())) {
         return;
         }
 
-        if (springDataUserRepository.existsByUsernameAndIdNot(userUpdateDto.username(), existingUser.getId())) {
+        if (userRepositoryPort.existsByEmailAndIdNot(userUpdateDto.username(), existingUser.getId())) {
             throw new UserNameAlreadyExistsException(
                 "Username " + userUpdateDto.username() + " already exists"
             );

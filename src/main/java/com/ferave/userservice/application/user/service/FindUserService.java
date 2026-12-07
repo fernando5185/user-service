@@ -6,24 +6,23 @@ import org.springframework.stereotype.Service;
 
 import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
 import com.ferave.userservice.adapter.out.persistence.mapper.UserMapper;
-import com.ferave.userservice.adapter.out.persistence.repository.UserJpaRepository;
 import com.ferave.userservice.application.user.port.in.FindUserUseCase;
+import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.exception.ResourceNotFoundException;
 
 @Service 
 public class FindUserService implements FindUserUseCase {
 
-    private final UserJpaRepository springDataUserRepository;
+    private final UserRepositoryPort userRepositoryPort;
     private final UserMapper userMapper;
 
-    public FindUserService(UserJpaRepository springDataUserRepository, UserMapper userMapper) {
-        this.springDataUserRepository = springDataUserRepository;
+    public FindUserService(UserRepositoryPort userRepositoryPort, UserMapper userMapper) {
+        this.userRepositoryPort = userRepositoryPort;
         this.userMapper = userMapper;
-    }
-
+    }    
     @Override
     public UserResponseDto findUserById(UUID id) {
-        return springDataUserRepository.findById(id).map(userMapper::toDto)
+        return userRepositoryPort.findById(id).map(userMapper::toDto)
             .orElseThrow(() -> 
                 new ResourceNotFoundException("User with id "+ id + " not found")
             );

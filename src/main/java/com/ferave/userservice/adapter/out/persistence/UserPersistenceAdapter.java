@@ -1,22 +1,19 @@
 package com.ferave.userservice.adapter.out.persistence;
 
-import com.ferave.userservice.application.user.common.PageQuery;
-import com.ferave.userservice.application.user.common.PageResult;
-import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
-import com.ferave.userservice.domain.model.User;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Component;
+
 import com.ferave.userservice.adapter.out.persistence.entity.UserJpaEntity;
 import com.ferave.userservice.adapter.out.persistence.mapper.UserPersistenceMapper;
 import com.ferave.userservice.adapter.out.persistence.repository.UserJpaRepository;
+import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
+import com.ferave.userservice.domain.model.User;
 
 import lombok.RequiredArgsConstructor;
-
-import org.springframework.stereotype.Component;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-
-import java.util.Optional;
-import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -55,34 +52,25 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public PageResult<User> findAll(PageQuery query) {
-
-        Sort.Direction direction =
-                Sort.Direction.fromString(query.direction());
-
-        PageRequest pageable = PageRequest.of(
-                query.page(),
-                query.size(),
-                Sort.by(direction, query.sortBy())
-        );
-
-        Page<UserJpaEntity> page =
-                userJpaRepository.findAll(pageable);
-
-        return new PageResult<>(
-                page.getContent()
-                        .stream()
-                        .map(userPersistenceMapper::toDomain)
-                        .toList(),
-                page.getNumber(),
-                page.getSize(),
-                page.getTotalElements(),
-                page.getTotalPages()
-        );
+    public void deleteById(UUID id) {
+        userJpaRepository.deleteById(id);
     }
 
     @Override
-    public void deleteById(UUID id) {
-        userJpaRepository.deleteById(id);
+    public Page<User> findAll(Pageable pageable) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+    }
+
+    @Override
+    public void update(User user) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
+    }
+
+    @Override
+    public boolean existsByEmailAndIdNot(String email, UUID id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'existsByEmailAndIdNot'");
     }
 }
