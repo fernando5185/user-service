@@ -1,4 +1,4 @@
-package com.ferave.userservice.adapter.out.identity.keycloak.mapper;
+package com.ferave.userservice.application.identity.mapper;
 
 import java.util.List;
 
@@ -8,14 +8,14 @@ import org.mapstruct.Mapping;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 
-import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
+import com.ferave.userservice.adapter.out.identity.dto.request.UserIdentityRequestDto;
 import com.ferave.userservice.adapter.out.identity.dto.response.UserIdentityResponseDto;
 
 @Mapper (componentModel = "spring", 
     nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
     unmappedTargetPolicy = ReportingPolicy.WARN
 ) 
-public interface KeycloakUserMapper {
+public interface KeycloakIdentityMapper {
     
     @Mapping (target = "keycloakId", source = "id")
     UserIdentityResponseDto toDto(UserRepresentation userRepresentation);
@@ -48,7 +48,7 @@ public interface KeycloakUserMapper {
     @Mapping(target = "origin", ignore = true)
     @Mapping(target = "rawAttributes", ignore = true)
     @Mapping(target = "applicationRoles", ignore = true)
-    UserRepresentation toEntity(UserRequestDto userIdentityRequest);
+    UserRepresentation toEntity(UserIdentityRequestDto userIdentityRequestDto);
 
     default List<UserIdentityResponseDto> toDtoList(
         List<UserRepresentation> userRepresentations

@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import com.ferave.userservice.adapter.out.identity.dto.request.UserIdentityRequestDto;
 import com.ferave.userservice.adapter.out.identity.dto.response.UserIdentityResponseDto;
 import com.ferave.userservice.adapter.out.identity.keycloak.exceptions.KeycloakIntegrationException;
-import com.ferave.userservice.adapter.out.identity.keycloak.mapper.KeycloakUserMapper;
+import com.ferave.userservice.application.identity.mapper.KeycloakIdentityMapper;
 import com.ferave.userservice.application.identity.port.out.IdentityProviderPort;
 
 import jakarta.ws.rs.core.Response;
@@ -21,9 +21,9 @@ import jakarta.ws.rs.core.Response;
 public class KeycloakIdentityAdapter implements IdentityProviderPort {
 
     private final Keycloak keycloak;
-    private final KeycloakUserMapper userIdentityMapper;
+    private final KeycloakIdentityMapper userIdentityMapper;
 
-    public KeycloakIdentityAdapter(Keycloak keycloak, KeycloakUserMapper userIdentityMapper) {
+    public KeycloakIdentityAdapter(Keycloak keycloak, KeycloakIdentityMapper userIdentityMapper) {
         this.keycloak = keycloak;
         this.userIdentityMapper = userIdentityMapper;
     }

@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
 import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
-import com.ferave.userservice.adapter.out.persistence.mapper.UserMapper;
+import com.ferave.userservice.application.user.mapper.UserMapper;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;

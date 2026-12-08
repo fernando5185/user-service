@@ -1,4 +1,4 @@
-package com.ferave.userservice.adapter.out.persistence.mapper;
+package com.ferave.userservice.application.user.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

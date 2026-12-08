@@ -10,10 +10,6 @@ import com.ferave.userservice.domain.model.User;
 
 public interface UserRepositoryPort {
 
-    boolean existsByEmail(String email);
-
-    boolean existsByUsername(String username);
-
     User save(User user);
 
     Optional<User> findById(UUID id);
@@ -23,6 +19,10 @@ public interface UserRepositoryPort {
     void deleteById(UUID id);
 
     void update(User user);
+
+    boolean existsByEmail(String email);
+
+    boolean existsByUsername(String username);
 
     boolean existsByEmailAndIdNot(
             String email,

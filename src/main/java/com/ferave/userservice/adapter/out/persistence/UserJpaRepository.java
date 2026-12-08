@@ -1,4 +1,4 @@
-package com.ferave.userservice.adapter.out.persistence.repository;
+package com.ferave.userservice.adapter.out.persistence;
 
 import java.util.UUID;
 
