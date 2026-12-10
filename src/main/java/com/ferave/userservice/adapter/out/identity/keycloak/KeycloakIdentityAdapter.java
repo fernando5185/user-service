@@ -1,7 +1,5 @@
 package com.ferave.userservice.adapter.out.identity.keycloak;
 
-import java.util.List;
-
 import org.keycloak.admin.client.CreatedResponseUtil;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.admin.client.resource.UsersResource;
@@ -68,7 +66,7 @@ public class KeycloakIdentityAdapter implements IdentityProviderPort {
     }
 
     @Override
-    public UserIdentityResponseDto getUserIdentityById(String keycloakId) {
+    public UserIdentityResponseDto findUserIdentityById(String keycloakId) {
         UserRepresentation userRepresentation = userResource().get(keycloakId).toRepresentation();
         return userIdentityMapper.toDto(userRepresentation);
     }
@@ -76,12 +74,5 @@ public class KeycloakIdentityAdapter implements IdentityProviderPort {
     @Override
     public void deleteUserIdentityById(String keycloakId) {
         userResource().get(keycloakId).remove();
-    }
-
-    @Override
-    public List<UserIdentityResponseDto> usersIdentity() {
-        List<UserRepresentation> userRepresentations = userResource().list();
-        return userIdentityMapper
-            .toDtoList(userRepresentations);
     }
 }

@@ -4,6 +4,6 @@ import com.ferave.userservice.adapter.out.identity.dto.response.UserIdentityResp
 
 public interface FindIdentityByIdUseCase {
 
-    UserIdentityResponseDto findIdentityById(String keycloakId);
+    UserIdentityResponseDto getUserIdentityById(String keycloakId);
 
 }
