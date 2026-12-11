@@ -1,13 +1,16 @@
 package com.ferave.userservice.application.identity.port.out;
 
-import com.ferave.userservice.adapter.out.identity.dto.request.UserIdentityRequestDto;
-import com.ferave.userservice.adapter.out.identity.dto.response.UserIdentityResponseDto;
+import java.util.Optional;
 
-public interface IdentityProviderPort {
+import com.ferave.userservice.domain.identity.Identity;
 
-    UserIdentityResponseDto saveUserIdentity(UserIdentityRequestDto userIdentityRequest);
+public interface IdentityProviderPort  {
 
-    UserIdentityResponseDto findUserIdentityById(String keycloakId);
+    Identity saveUserIdentity(Identity userIdentityRequest);
+
+    Optional<Identity> findUserIdentityById(String keycloakId);
 
     void deleteUserIdentityById(String keycloakId);
+
+    boolean isUserIdentityDeleted(String keycloakId);
 }

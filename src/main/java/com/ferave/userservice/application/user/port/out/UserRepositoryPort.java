@@ -6,7 +6,7 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import com.ferave.userservice.domain.model.User;
+import com.ferave.userservice.domain.user.User;
 
 public interface UserRepositoryPort {
 

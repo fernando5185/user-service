@@ -4,11 +4,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
 import com.ferave.userservice.application.user.mapper.UserMapper;
 import com.ferave.userservice.application.user.port.in.FindUsersUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
-import com.ferave.userservice.domain.model.User;
+import com.ferave.userservice.domain.user.User;
+import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserResponseDto;
 
 @Service 
 public class FindUsersService implements FindUsersUseCase {

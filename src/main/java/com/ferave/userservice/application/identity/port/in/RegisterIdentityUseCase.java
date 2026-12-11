@@ -1,10 +1,10 @@
 package com.ferave.userservice.application.identity.port.in;
 
-import com.ferave.userservice.adapter.out.identity.dto.request.UserIdentityRequestDto;
-import com.ferave.userservice.adapter.out.identity.dto.response.UserIdentityResponseDto;
+import com.ferave.userservice.infrastructure.adapter.out.identity.dto.request.IdentityRequestDto;
+import com.ferave.userservice.infrastructure.adapter.out.identity.dto.response.IdentityResponseDto;
 
 public interface RegisterIdentityUseCase {
 
-    UserIdentityResponseDto registerIdentity(UserIdentityRequestDto userIdentityRequest);
+    IdentityResponseDto registerIdentity(IdentityRequestDto userIdentityRequest);
 
 }

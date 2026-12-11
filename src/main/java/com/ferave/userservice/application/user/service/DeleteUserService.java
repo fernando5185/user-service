@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import com.ferave.userservice.application.user.port.in.DeleteUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.exception.ResourceNotFoundException;
-import com.ferave.userservice.domain.model.User;
+import com.ferave.userservice.domain.user.User;
 
 @Service 
 public class DeleteUserService implements DeleteUserUseCase {
