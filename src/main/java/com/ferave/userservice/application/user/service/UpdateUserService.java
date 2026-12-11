@@ -61,7 +61,7 @@ public class UpdateUserService implements UpdateUserUseCase {
         return;
         }
 
-        if (userRepositoryPort.existsByEmailAndIdNot(userUpdateDto.username(), existingUser.getId())) {
+        if (userRepositoryPort.existsByUsernameAndIdNot(userUpdateDto.username(), existingUser.getId())) {
             throw new UserNameAlreadyExistsException(
                 "Username " + userUpdateDto.username() + " already exists"
             );

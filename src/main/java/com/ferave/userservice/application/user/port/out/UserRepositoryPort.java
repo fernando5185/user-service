@@ -28,4 +28,9 @@ public interface UserRepositoryPort {
             String email,
             UUID id);
 
+    boolean existsByUsernameAndIdNot(
+            String username,
+            UUID id
+        );
+
 }

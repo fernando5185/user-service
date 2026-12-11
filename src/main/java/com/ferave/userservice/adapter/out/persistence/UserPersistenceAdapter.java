@@ -60,11 +60,6 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public boolean existsByEmailAndIdNot(String email, UUID id) {
-        return userJpaRepository.existsByEmailAndIdNot(email, id);
-    }
-
-    @Override
     public boolean existsByEmail(String email) {
         return userJpaRepository.existsByEmail(email);
     }
@@ -72,6 +67,16 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
     @Override
     public boolean existsByUsername(String username) {
         return userJpaRepository.existsByUsername(username);
+    }
+
+    @Override
+    public boolean existsByEmailAndIdNot(String email, UUID id) {
+        return userJpaRepository.existsByEmailAndIdNot(email, id);
+    }
+
+    @Override
+    public boolean existsByUsernameAndIdNot(String username, UUID id) {
+        return userJpaRepository.existsByUsernameAndIdNot(username, id);
     }
     
 }

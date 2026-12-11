@@ -17,9 +17,10 @@ public class DeleteIdentityService implements DeleteIdentityUseCase {
     
     @Override
     public void deleteIdentityById(String keycloakId) {
-        if (!identityProviderPort.isUserIdentityDeleted(keycloakId)) {
-            throw new IdentityNotFoundException("Failed to delete user identity with ID: " + keycloakId);
-        }
+        identityProviderPort.findUserIdentityById(keycloakId)
+            .orElseThrow(() -> new IdentityNotFoundException(
+                "Identity with id " + keycloakId + " not found")
+            );
         identityProviderPort.deleteUserIdentityById(keycloakId);
     }
 
