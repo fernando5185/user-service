@@ -6,9 +6,9 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
+import com.ferave.userservice.adapter.out.identity.dto.request.IdentityRequestDto;
+import com.ferave.userservice.adapter.out.identity.dto.response.IdentityResponseDto;
 import com.ferave.userservice.domain.identity.Identity;
-import com.ferave.userservice.infrastructure.adapter.out.identity.dto.request.IdentityRequestDto;
-import com.ferave.userservice.infrastructure.adapter.out.identity.dto.response.IdentityResponseDto;
 
 @Mapper (componentModel = "spring",
     unmappedTargetPolicy = ReportingPolicy.WARN

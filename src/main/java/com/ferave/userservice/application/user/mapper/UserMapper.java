@@ -7,10 +7,10 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 import org.springframework.data.domain.Page;
 
+import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
+import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
+import com.ferave.userservice.adapter.in.rest.dto.UserUpdateDto;
 import com.ferave.userservice.domain.user.User;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserRequestDto;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserResponseDto;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserUpdateDto;
 
 @Mapper(componentModel = "spring", 
     nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,

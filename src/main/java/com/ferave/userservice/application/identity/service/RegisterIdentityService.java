@@ -2,12 +2,12 @@ package com.ferave.userservice.application.identity.service;
 
 import org.springframework.stereotype.Service;
 
+import com.ferave.userservice.adapter.out.identity.dto.request.IdentityRequestDto;
+import com.ferave.userservice.adapter.out.identity.dto.response.IdentityResponseDto;
 import com.ferave.userservice.application.identity.mapper.KeycloakIdentityMapper;
 import com.ferave.userservice.application.identity.port.in.RegisterIdentityUseCase;
 import com.ferave.userservice.application.identity.port.out.IdentityProviderPort;
 import com.ferave.userservice.domain.identity.Identity;
-import com.ferave.userservice.infrastructure.adapter.out.identity.dto.request.IdentityRequestDto;
-import com.ferave.userservice.infrastructure.adapter.out.identity.dto.response.IdentityResponseDto;
 
 @Service 
 public class RegisterIdentityService implements RegisterIdentityUseCase {

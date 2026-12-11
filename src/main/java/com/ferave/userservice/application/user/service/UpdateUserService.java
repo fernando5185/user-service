@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
+import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
+import com.ferave.userservice.adapter.in.rest.dto.UserUpdateDto;
 import com.ferave.userservice.application.user.mapper.UserMapper;
 import com.ferave.userservice.application.user.port.in.UpdateUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
@@ -12,8 +14,6 @@ import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
 import com.ferave.userservice.domain.exception.ResourceNotFoundException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
 import com.ferave.userservice.domain.user.User;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserResponseDto;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserUpdateDto;
 
 @Service 
 public class UpdateUserService implements UpdateUserUseCase {

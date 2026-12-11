@@ -2,14 +2,14 @@ package com.ferave.userservice.application.user.service;
 
 import org.springframework.stereotype.Service;
 
+import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
+import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
 import com.ferave.userservice.application.user.mapper.UserMapper;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
 import com.ferave.userservice.domain.user.User;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserRequestDto;
-import com.ferave.userservice.infrastructure.adapter.in.rest.dto.UserResponseDto;
 
 import jakarta.transaction.Transactional;
 
