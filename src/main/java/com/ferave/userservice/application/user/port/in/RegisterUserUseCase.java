@@ -1,10 +1,10 @@
 package com.ferave.userservice.application.user.port.in;
 
-import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
-import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
+import com.ferave.userservice.application.user.command.RegisterUserCommand;
+import com.ferave.userservice.application.user.result.RegisterUserResult;
 
 public interface RegisterUserUseCase {
 
-    UserResponseDto register(UserRequestDto userRequestDto);
+    RegisterUserResult register(RegisterUserCommand command);
     
 }

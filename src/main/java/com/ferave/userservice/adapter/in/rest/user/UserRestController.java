@@ -20,11 +20,14 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
 import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
 import com.ferave.userservice.adapter.in.rest.dto.UserUpdateDto;
+import com.ferave.userservice.adapter.in.rest.mapper.UserRestMapper;
+import com.ferave.userservice.application.user.command.RegisterUserCommand;
 import com.ferave.userservice.application.user.port.in.DeleteUserUseCase;
 import com.ferave.userservice.application.user.port.in.FindUserUseCase;
 import com.ferave.userservice.application.user.port.in.FindUsersUseCase;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.in.UpdateUserUseCase;
+import com.ferave.userservice.application.user.result.RegisterUserResult;
 
 import jakarta.validation.Valid;
 
@@ -37,22 +40,29 @@ public class UserRestController {
     private final FindUserUseCase findUserUseCase;
     private final UpdateUserUseCase updateUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
-
+    private final UserRestMapper userRestMapper;
 
     public UserRestController(RegisterUserUseCase registerUserUseCase, FindUsersUseCase findUsersUseCase,
-            FindUserUseCase findUserUseCase, UpdateUserUseCase updateUserUseCase, DeleteUserUseCase deleteUserUseCase) {
+            FindUserUseCase findUserUseCase, UpdateUserUseCase updateUserUseCase, DeleteUserUseCase deleteUserUseCase,
+            UserRestMapper userRestMapper) {
         this.registerUserUseCase = registerUserUseCase;
         this.findUsersUseCase = findUsersUseCase;
         this.findUserUseCase = findUserUseCase;
         this.updateUserUseCase = updateUserUseCase;
         this.deleteUserUseCase = deleteUserUseCase;
+        this.userRestMapper = userRestMapper;
     }
 
     // Register user in the database
     @PostMapping 
     @PreAuthorize ("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> save(@Valid @RequestBody UserRequestDto userRequestDto) {
-        UserResponseDto created = registerUserUseCase.register(userRequestDto);
+
+        RegisterUserCommand command = userRestMapper.toCommand(userRequestDto);
+
+        RegisterUserResult registerUserResult = registerUserUseCase.register(command);
+
+        UserResponseDto created = userRestMapper.toResponse(registerUserResult);
 
         URI location = ServletUriComponentsBuilder
                             .fromCurrentRequest()

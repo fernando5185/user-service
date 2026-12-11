@@ -23,4 +23,13 @@ public class User {
 
     private boolean enabled = true;
     
+    public static User register(String username, String email) {
+        return new User(
+            null,
+            null,
+            username,
+            email,
+            true
+        );
+    }
 }
