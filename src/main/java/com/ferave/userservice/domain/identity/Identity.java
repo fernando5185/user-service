@@ -19,4 +19,13 @@ public class Identity {
 
     private boolean enabled;
 
+    public static Identity registerIdentity(String username, String email) {
+        return new Identity(
+            null,
+            username,
+            email,
+            true
+        );
+    }
+
 }

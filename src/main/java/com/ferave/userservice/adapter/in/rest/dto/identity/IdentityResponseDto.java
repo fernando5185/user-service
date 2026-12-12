@@ -1,4 +1,4 @@
-package com.ferave.userservice.adapter.out.identity.dto.response;
+package com.ferave.userservice.adapter.in.rest.dto.identity;
 
 public record IdentityResponseDto(
 

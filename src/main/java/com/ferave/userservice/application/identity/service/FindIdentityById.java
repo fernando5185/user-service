@@ -2,7 +2,7 @@ package com.ferave.userservice.application.identity.service;
 
 import org.springframework.stereotype.Service;
 
-import com.ferave.userservice.adapter.out.identity.dto.response.IdentityResponseDto;
+import com.ferave.userservice.adapter.in.rest.dto.identity.IdentityResponseDto;
 import com.ferave.userservice.adapter.out.identity.keycloak.exceptions.IdentityNotFoundException;
 import com.ferave.userservice.application.identity.mapper.KeycloakIdentityMapper;
 import com.ferave.userservice.application.identity.port.in.FindIdentityByIdUseCase;

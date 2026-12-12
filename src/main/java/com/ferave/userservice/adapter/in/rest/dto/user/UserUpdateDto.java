@@ -1,4 +1,4 @@
-package com.ferave.userservice.adapter.in.rest.dto;
+package com.ferave.userservice.adapter.in.rest.dto.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;

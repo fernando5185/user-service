@@ -17,9 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.ferave.userservice.adapter.in.rest.dto.UserRequestDto;
-import com.ferave.userservice.adapter.in.rest.dto.UserResponseDto;
-import com.ferave.userservice.adapter.in.rest.dto.UserUpdateDto;
+import com.ferave.userservice.adapter.in.rest.dto.user.UserRequestDto;
+import com.ferave.userservice.adapter.in.rest.dto.user.UserResponseDto;
+import com.ferave.userservice.adapter.in.rest.dto.user.UserUpdateDto;
 import com.ferave.userservice.adapter.in.rest.mapper.UserRestMapper;
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
 import com.ferave.userservice.application.user.port.in.DeleteUserUseCase;

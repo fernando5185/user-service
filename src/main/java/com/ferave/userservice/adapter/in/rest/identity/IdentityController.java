@@ -13,11 +13,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.ferave.userservice.adapter.out.identity.dto.request.IdentityRequestDto;
-import com.ferave.userservice.adapter.out.identity.dto.response.IdentityResponseDto;
+import com.ferave.userservice.adapter.in.rest.dto.identity.IdentityRequestDto;
+import com.ferave.userservice.adapter.in.rest.dto.identity.IdentityResponseDto;
+import com.ferave.userservice.adapter.in.rest.mapper.IdentityRestMapper;
+import com.ferave.userservice.application.identity.command.RegisterIdentityCommand;
 import com.ferave.userservice.application.identity.port.in.DeleteIdentityUseCase;
 import com.ferave.userservice.application.identity.port.in.FindIdentityByIdUseCase;
 import com.ferave.userservice.application.identity.port.in.RegisterIdentityUseCase;
+import com.ferave.userservice.application.identity.result.RegisterIdentityResult;
 
 import jakarta.validation.Valid;
 
@@ -28,20 +31,28 @@ public class IdentityController {
     private final RegisterIdentityUseCase registerIdentityUseCase;
     private final FindIdentityByIdUseCase findIdentityByIdUseCase;
     private final DeleteIdentityUseCase deleteIdentityUseCase;
+    private final IdentityRestMapper identityRestMapper;
 
     public IdentityController(RegisterIdentityUseCase registerIdentityUseCase,
                               FindIdentityByIdUseCase findIdentityByIdUseCase,
-                              DeleteIdentityUseCase deleteIdentityUseCase) {
+                              DeleteIdentityUseCase deleteIdentityUseCase,
+                              IdentityRestMapper identityRestMapper) {
         this.registerIdentityUseCase = registerIdentityUseCase;
         this.findIdentityByIdUseCase = findIdentityByIdUseCase;
         this.deleteIdentityUseCase = deleteIdentityUseCase;
+        this.identityRestMapper = identityRestMapper;
     }
 
     // Save user identity in Keycloak
     @PostMapping
     @PreAuthorize ("hasRole('ADMIN')")
     public ResponseEntity<IdentityResponseDto> saveUserIdentity(@Valid @RequestBody IdentityRequestDto userIdentityRequestDto) {
-        IdentityResponseDto created = registerIdentityUseCase.registerIdentity(userIdentityRequestDto);
+
+        RegisterIdentityCommand command = identityRestMapper.toCommand(userIdentityRequestDto);
+
+        RegisterIdentityResult registerIdentityResult = registerIdentityUseCase.registerIdentity(command);
+
+        IdentityResponseDto created = identityRestMapper.toResponse(registerIdentityResult);
 
         URI location = ServletUriComponentsBuilder
                             .fromCurrentRequest()

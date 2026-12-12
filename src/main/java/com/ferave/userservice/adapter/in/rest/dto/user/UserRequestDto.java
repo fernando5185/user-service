@@ -1,18 +1,17 @@
-package com.ferave.userservice.adapter.out.identity.dto.request;
+package com.ferave.userservice.adapter.in.rest.dto.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-public record IdentityRequestDto(
-
+public record UserRequestDto (
     @NotBlank
     @Pattern (
         regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+$",
         message = "The name must have a valid format"
     )
-    @Size (max = 120)
+    @Size (max = 50)
     String username, 
     
     @Email 
@@ -20,5 +19,4 @@ public record IdentityRequestDto(
     @Size (max = 250)
     String email
 ) {
-
 }
