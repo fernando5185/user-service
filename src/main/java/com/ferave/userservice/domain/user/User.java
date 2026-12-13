@@ -22,14 +22,19 @@ public class User {
     private String email;
 
     private boolean enabled = true;
-    
-    public static User register(String username, String email) {
+
+    public User(String keycloakId, String username, String email) {
+        this.keycloakId = keycloakId;
+        this.username = username;
+        this.email = email;
+        this.enabled = true;
+    }
+
+    public static User register(String keycloakId, String username, String email) {
         return new User(
-            null,
-            null,
+            keycloakId,
             username,
-            email,
-            true
+            email
         );
     }
 }

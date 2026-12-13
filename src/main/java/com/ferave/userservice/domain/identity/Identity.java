@@ -19,12 +19,16 @@ public class Identity {
 
     private boolean enabled;
 
+    public Identity(String username, String email) {
+        this.username = username;
+        this.email = email;
+        this.enabled = true;
+    }
+
     public static Identity registerIdentity(String username, String email) {
         return new Identity(
-            null,
             username,
-            email,
-            true
+            email
         );
     }
 

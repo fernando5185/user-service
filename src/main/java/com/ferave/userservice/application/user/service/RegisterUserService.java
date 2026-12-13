@@ -2,27 +2,28 @@ package com.ferave.userservice.application.user.service;
 
 import org.springframework.stereotype.Service;
 
+import com.ferave.userservice.application.identity.port.out.IdentityProviderPort;
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.application.user.result.RegisterUserResult;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
+import com.ferave.userservice.domain.identity.Identity;
 import com.ferave.userservice.domain.user.User;
-
-import jakarta.transaction.Transactional;
 
 @Service 
 public class RegisterUserService implements RegisterUserUseCase {
 
     private final UserRepositoryPort userRepositoryPort;
+    private final IdentityProviderPort identityProviderPort;
 
-    public RegisterUserService(UserRepositoryPort userRepositoryPort) {
+    public RegisterUserService(UserRepositoryPort userRepositoryPort, IdentityProviderPort identityProviderPort) {
         this.userRepositoryPort = userRepositoryPort;
+        this.identityProviderPort = identityProviderPort;
     }
 
-    @Override
-    @Transactional 
+    @Override 
     public RegisterUserResult register(RegisterUserCommand command) {
         
         if (userRepositoryPort.existsByEmail(command.email())) {
@@ -37,9 +38,17 @@ public class RegisterUserService implements RegisterUserUseCase {
             );
         }
 
-        User user = User.register(
-            command.username()
-            , command.email()
+        Identity identity = new Identity(
+            command.username(), 
+            command.email()
+        );
+
+        Identity savedIdentity = identityProviderPort.saveUserIdentity(identity);
+
+        User user = new User(
+            savedIdentity.getId(),
+            command.username(),
+            command.email()
         );
 
         User savedUser = userRepositoryPort.save(user);
