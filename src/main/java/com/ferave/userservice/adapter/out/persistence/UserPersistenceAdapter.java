@@ -52,7 +52,7 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public void update(User user) {
+    public void update(UUID id, User user) {
         UserJpaEntity entity =
                 userPersistenceMapper.toJpaEntity(user);
 

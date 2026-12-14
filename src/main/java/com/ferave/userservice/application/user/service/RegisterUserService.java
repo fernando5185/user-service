@@ -6,8 +6,9 @@ import com.ferave.userservice.application.identity.port.out.IdentityProviderPort
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
-import com.ferave.userservice.application.user.result.RegisterUserResult;
+import com.ferave.userservice.application.user.result.UserResult;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
+import com.ferave.userservice.domain.exception.UserCreateException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
 import com.ferave.userservice.domain.identity.Identity;
 import com.ferave.userservice.domain.user.User;
@@ -24,7 +25,7 @@ public class RegisterUserService implements RegisterUserUseCase {
     }
 
     @Override 
-    public RegisterUserResult register(RegisterUserCommand command) {
+    public UserResult register(RegisterUserCommand command) {
         
         if (userRepositoryPort.existsByEmail(command.email())) {
             throw new EmailAlreadyExistsException(
@@ -43,22 +44,33 @@ public class RegisterUserService implements RegisterUserUseCase {
             command.email()
         );
 
-        Identity savedIdentity = identityProviderPort.saveUserIdentity(identity);
+        Identity savedIdentity = 
+            identityProviderPort.saveUserIdentity(identity);
 
-        User user = new User(
-            savedIdentity.getId(),
-            command.username(),
-            command.email()
-        );
+        try {
 
-        User savedUser = userRepositoryPort.save(user);
+            User user = new User(
+                savedIdentity.getId(),
+                command.username(),
+                command.email()
+            );
 
-        return new RegisterUserResult(
-            savedUser.getId(),
-            savedUser.getUsername(),
-            savedUser.getEmail(),
-            savedUser.isEnabled()
-        );
+            User savedUser = userRepositoryPort.save(user);
+
+            return new UserResult(
+                savedUser.getId(),
+                savedIdentity.getId(),
+                savedUser.getUsername(),
+                savedUser.getEmail(),
+                savedUser.isEnabled()
+            );
+        } catch (Exception e) {
+
+            identityProviderPort.deleteUserIdentityById(savedIdentity.getId());
+        
+        }
+
+        throw new UserCreateException("Failed to register user");
     
     }
 }

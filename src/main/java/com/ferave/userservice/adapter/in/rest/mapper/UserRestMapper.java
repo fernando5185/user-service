@@ -6,7 +6,7 @@ import org.mapstruct.Mapping;
 import com.ferave.userservice.adapter.in.rest.dto.user.UserRequestDto;
 import com.ferave.userservice.adapter.in.rest.dto.user.UserResponseDto;
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
-import com.ferave.userservice.application.user.result.RegisterUserResult;
+import com.ferave.userservice.application.user.result.UserResult;
 
 @Mapper (
     componentModel = "spring"
@@ -16,5 +16,5 @@ public interface UserRestMapper {
     RegisterUserCommand toCommand(UserRequestDto userRequestDto);
 
     @Mapping(target = "keycloakId", ignore = true)
-    UserResponseDto toResponse(RegisterUserResult registerUserResult);
+    UserResponseDto toResponse(UserResult registerUserResult);
 }

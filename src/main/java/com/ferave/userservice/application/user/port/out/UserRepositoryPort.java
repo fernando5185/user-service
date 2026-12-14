@@ -18,7 +18,7 @@ public interface UserRepositoryPort {
 
     void deleteById(UUID id);
 
-    void update(User user);
+    void update(UUID id, User user);
 
     boolean existsByEmail(String email);
 

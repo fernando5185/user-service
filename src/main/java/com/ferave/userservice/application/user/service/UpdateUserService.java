@@ -5,11 +5,11 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.ferave.userservice.adapter.in.rest.dto.user.UserResponseDto;
-import com.ferave.userservice.adapter.in.rest.dto.user.UserUpdateDto;
-import com.ferave.userservice.application.user.mapper.UserMapper;
+import com.ferave.userservice.application.user.command.UpdateUserCommand;
+import com.ferave.userservice.application.user.mapper.UserApplicationMapper;
 import com.ferave.userservice.application.user.port.in.UpdateUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
+import com.ferave.userservice.application.user.result.UserResult;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
 import com.ferave.userservice.domain.exception.ResourceNotFoundException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
@@ -19,30 +19,30 @@ import com.ferave.userservice.domain.user.User;
 public class UpdateUserService implements UpdateUserUseCase {
 
     private final UserRepositoryPort userRepositoryPort;
-    private final UserMapper userMapper;
+    private final UserApplicationMapper mapper;
 
-    public UpdateUserService(UserRepositoryPort userRepositoryPort, UserMapper userMapper) {
+    public UpdateUserService(UserRepositoryPort userRepositoryPort, UserApplicationMapper mapper) {
         this.userRepositoryPort = userRepositoryPort;
-        this.userMapper = userMapper;
+        this.mapper = mapper;
     }
 
     @Override
-    public UserResponseDto updateUser(UserUpdateDto userUpdateDto, UUID id) {
+    public UserResult updateUser(UUID id, UpdateUserCommand updateCommand) {
         User existingUser = userRepositoryPort.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("User with id " + id + " not found"));
 
-        validateEmail(userUpdateDto, existingUser);
+        validateEmail(updateCommand, existingUser);
 
-        validateUserName(userUpdateDto, existingUser);
+        validateUserName(updateCommand, existingUser);
 
-        userMapper.updateUser(userUpdateDto, existingUser);
+        mapper.updateUser(updateCommand, existingUser);
 
         User updateUser = userRepositoryPort.save(existingUser);
 
-        return userMapper.toDto(updateUser);
+        return mapper.toUserResult(updateUser);
     }
 
-    private void validateEmail(UserUpdateDto userUpdateDto, User existingUser) {
+    private void validateEmail(UpdateUserCommand userUpdateDto, User existingUser) {
         if (userUpdateDto.email() == null || 
                 userUpdateDto.email().equals(existingUser.getEmail())){
             return;
@@ -55,7 +55,7 @@ public class UpdateUserService implements UpdateUserUseCase {
         }
     }
 
-    private void validateUserName(UserUpdateDto userUpdateDto, User existingUser) {
+    private void validateUserName(UpdateUserCommand userUpdateDto, User existingUser) {
         if (userUpdateDto.username() == null || 
             Objects.equals(userUpdateDto.username(), existingUser.getUsername())) {
         return;

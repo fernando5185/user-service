@@ -1,10 +1,10 @@
 package com.ferave.userservice.application.user.port.in;
 
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
-import com.ferave.userservice.application.user.result.RegisterUserResult;
+import com.ferave.userservice.application.user.result.UserResult;
 
 public interface RegisterUserUseCase {
 
-    RegisterUserResult register(RegisterUserCommand command);
+    UserResult register(RegisterUserCommand command);
     
 }

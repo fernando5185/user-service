@@ -19,15 +19,15 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.ferave.userservice.adapter.in.rest.dto.user.UserRequestDto;
 import com.ferave.userservice.adapter.in.rest.dto.user.UserResponseDto;
-import com.ferave.userservice.adapter.in.rest.dto.user.UserUpdateDto;
 import com.ferave.userservice.adapter.in.rest.mapper.UserRestMapper;
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
+import com.ferave.userservice.application.user.command.UpdateUserCommand;
 import com.ferave.userservice.application.user.port.in.DeleteUserUseCase;
-import com.ferave.userservice.application.user.port.in.FindUserUseCase;
-import com.ferave.userservice.application.user.port.in.FindUsersUseCase;
+import com.ferave.userservice.application.user.port.in.GetUserByIdUseCase;
+import com.ferave.userservice.application.user.port.in.GetUsersUseCase;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.in.UpdateUserUseCase;
-import com.ferave.userservice.application.user.result.RegisterUserResult;
+import com.ferave.userservice.application.user.result.UserResult;
 
 import jakarta.validation.Valid;
 
@@ -36,14 +36,14 @@ import jakarta.validation.Valid;
 public class UserRestController {
 
     private final RegisterUserUseCase registerUserUseCase;
-    private final FindUsersUseCase findUsersUseCase;
-    private final FindUserUseCase findUserUseCase;
+    private final GetUsersUseCase findUsersUseCase;
+    private final GetUserByIdUseCase findUserUseCase;
     private final UpdateUserUseCase updateUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
     private final UserRestMapper userRestMapper;
 
-    public UserRestController(RegisterUserUseCase registerUserUseCase, FindUsersUseCase findUsersUseCase,
-            FindUserUseCase findUserUseCase, UpdateUserUseCase updateUserUseCase, DeleteUserUseCase deleteUserUseCase,
+    public UserRestController(RegisterUserUseCase registerUserUseCase, GetUsersUseCase findUsersUseCase,
+            GetUserByIdUseCase findUserUseCase, UpdateUserUseCase updateUserUseCase, DeleteUserUseCase deleteUserUseCase,
             UserRestMapper userRestMapper) {
         this.registerUserUseCase = registerUserUseCase;
         this.findUsersUseCase = findUsersUseCase;
@@ -60,7 +60,7 @@ public class UserRestController {
 
         RegisterUserCommand command = userRestMapper.toCommand(userRequestDto);
 
-        RegisterUserResult registerUserResult = registerUserUseCase.register(command);
+        UserResult registerUserResult = registerUserUseCase.register(command);
 
         UserResponseDto created = userRestMapper.toResponse(registerUserResult);
 
@@ -77,8 +77,8 @@ public class UserRestController {
 
     @GetMapping
     @PreAuthorize ("hasRole('ADMIN')")
-    public ResponseEntity<Page<UserResponseDto>> findAllUsers(Pageable pageable){
-        Page<UserResponseDto> findAll = findUsersUseCase.users(pageable);
+    public ResponseEntity<Page<UserResult>> findAllUsers(Pageable pageable){
+        Page<UserResult> findAll = findUsersUseCase.getUserById(pageable);
         return ResponseEntity
                 .ok()
                 .body(findAll);
@@ -86,7 +86,7 @@ public class UserRestController {
 
     @GetMapping("/{id}")
     @PreAuthorize ("hasRole('ADMIN')")
-    public ResponseEntity<UserResponseDto> findUserById(@PathVariable(name = "id") UUID id) {
+    public ResponseEntity<UserResult> findUserById(@PathVariable(name = "id") UUID id) {
         return ResponseEntity.
             ok(findUserUseCase
                 .findUserById(id));
@@ -94,8 +94,10 @@ public class UserRestController {
 
     @PatchMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<UserResponseDto> updateUser(@Valid @RequestBody  UserUpdateDto userUpdateDto, @PathVariable(name = "id") UUID id) {
-        UserResponseDto update = updateUserUseCase.updateUser(userUpdateDto, id);
+    public ResponseEntity<UserResult> updateUser(
+            @Valid @RequestBody UpdateUserCommand updateCommand, 
+            @PathVariable(name = "id") UUID id) {
+        UserResult update = updateUserUseCase.updateUser(id, updateCommand);
         return ResponseEntity
                 .ok()
                 .body(update);
