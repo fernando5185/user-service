@@ -1,7 +1,6 @@
 package com.ferave.userservice.adapter.in.rest.mapper;
 
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 
 import com.ferave.userservice.adapter.in.rest.dto.user.UserRequestDto;
 import com.ferave.userservice.adapter.in.rest.dto.user.UserResponseDto;
@@ -15,6 +14,5 @@ public interface UserRestMapper {
 
     RegisterUserCommand toCommand(UserRequestDto userRequestDto);
 
-    @Mapping(target = "keycloakId", ignore = true)
     UserResponseDto toResponse(UserResult registerUserResult);
 }

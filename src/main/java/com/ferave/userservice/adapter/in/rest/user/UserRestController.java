@@ -77,7 +77,7 @@ public class UserRestController {
 
     @GetMapping
     @PreAuthorize ("hasRole('ADMIN')")
-    public ResponseEntity<PageResult<UserResult>> findAllUsers(PageQuery pageQuery){
+    public ResponseEntity<PageResult<UserResult>> findAllUsers(@Valid PageQuery pageQuery){
         PageResult<UserResult> findAll = getUsersUseCase.getUsers(pageQuery);
         return ResponseEntity
                 .ok()
