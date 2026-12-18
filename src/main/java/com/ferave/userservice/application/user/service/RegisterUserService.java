@@ -2,13 +2,13 @@ package com.ferave.userservice.application.user.service;
 
 import org.springframework.stereotype.Service;
 
+import com.ferave.userservice.application.exception.UserCreateException;
 import com.ferave.userservice.application.identity.port.out.IdentityProviderPort;
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
 import com.ferave.userservice.application.user.port.in.RegisterUserUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.application.user.result.UserResult;
 import com.ferave.userservice.domain.exception.EmailAlreadyExistsException;
-import com.ferave.userservice.domain.exception.UserCreateException;
 import com.ferave.userservice.domain.exception.UserNameAlreadyExistsException;
 import com.ferave.userservice.domain.identity.Identity;
 import com.ferave.userservice.domain.user.User;
@@ -64,12 +64,20 @@ public class RegisterUserService implements RegisterUserUseCase {
                 savedUser.getEmail(),
                 savedUser.isEnabled()
             );
-        } catch (Exception e) {
 
-            identityProviderPort.deleteUserIdentityById(savedIdentity.getId());
+        } catch (RuntimeException e) {
+
+            try {
+            
+                identityProviderPort.deleteUserIdentityById(savedIdentity.getId());
+
+            } catch (RuntimeException exception) {
+                
+                exception.addSuppressed(exception);
+            
+            }
         
         }
-
         throw new UserCreateException("Failed to register user");
     
     }

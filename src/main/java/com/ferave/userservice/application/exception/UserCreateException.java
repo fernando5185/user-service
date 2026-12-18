@@ -1,4 +1,4 @@
-package com.ferave.userservice.domain.exception;
+package com.ferave.userservice.application.exception;
 
 public class UserCreateException extends RuntimeException {
     
