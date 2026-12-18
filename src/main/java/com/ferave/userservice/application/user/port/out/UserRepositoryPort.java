@@ -3,9 +3,8 @@ package com.ferave.userservice.application.user.port.out;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-
+import com.ferave.userservice.application.user.common.PageQuery;
+import com.ferave.userservice.application.user.common.PageResult;
 import com.ferave.userservice.domain.user.User;
 
 public interface UserRepositoryPort {
@@ -14,7 +13,7 @@ public interface UserRepositoryPort {
 
     Optional<User> findById(UUID id);
 
-    Page<User> findAll(Pageable pageable);
+    PageResult<User> findAll(PageQuery pageQuery);
 
     void deleteById(UUID id);
 

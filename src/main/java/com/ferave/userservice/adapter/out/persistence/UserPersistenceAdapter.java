@@ -1,20 +1,24 @@
 package com.ferave.userservice.adapter.out.persistence;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import com.ferave.userservice.adapter.out.persistence.entity.UserJpaEntity;
 import com.ferave.userservice.adapter.out.persistence.mapper.UserPersistenceMapper;
+import com.ferave.userservice.application.user.common.PageQuery;
+import com.ferave.userservice.application.user.common.PageResult;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
 import com.ferave.userservice.domain.user.User;
 
 import lombok.RequiredArgsConstructor;
 
-@Component
+@Repository
 @RequiredArgsConstructor
 public class UserPersistenceAdapter implements UserRepositoryPort {
 
@@ -46,9 +50,27 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public Page<User> findAll(Pageable pageable) {
-        return userJpaRepository.findAll(pageable)
-                .map(userPersistenceMapper::toDomain);
+    public PageResult<User> findAll(PageQuery pageQuery) {
+
+        Pageable pegeable = PageRequest.of(
+            pageQuery.page(),
+            pageQuery.size()
+        );
+
+        Page<UserJpaEntity> pageResult = 
+            userJpaRepository.findAll(pegeable);
+
+        List<User> users = pageResult.getContent().stream()
+            .map(userPersistenceMapper::toDomain)
+            .toList();
+
+        return new PageResult<>(
+            users,
+            pageResult.getNumber(),
+            pageResult.getSize(),
+            pageResult.getTotalElements(),
+            pageResult.getTotalPages()
+        );
     }
 
     @Override

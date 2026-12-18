@@ -1,9 +1,9 @@
 package com.ferave.userservice.application.user.service;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import com.ferave.userservice.application.user.common.PageQuery;
+import com.ferave.userservice.application.user.common.PageResult;
 import com.ferave.userservice.application.user.mapper.UserApplicationMapper;
 import com.ferave.userservice.application.user.port.in.GetUsersUseCase;
 import com.ferave.userservice.application.user.port.out.UserRepositoryPort;
@@ -22,8 +22,17 @@ public class GetUsersService implements GetUsersUseCase {
     }
 
     @Override
-    public Page<UserResult> getUserById(Pageable pageable) {
-        Page<User> users = repositoryPort.findAll(pageable);
-        return users.map(mapper::toUserResult);
+    public PageResult<UserResult> getUsers(PageQuery pageQuery) {
+        PageResult<User> findAll = repositoryPort.findAll(pageQuery);
+        
+        return new PageResult<>(
+
+            findAll.content().stream().map(mapper::toUserResult).toList(),
+            findAll.page(),
+            findAll.size(),
+            findAll.totalElements(),
+            findAll.totalPages()
+        
+        );
     }
 }

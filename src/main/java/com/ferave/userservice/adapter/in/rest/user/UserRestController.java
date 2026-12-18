@@ -3,8 +3,6 @@ package com.ferave.userservice.adapter.in.rest.user;
 import java.net.URI;
 import java.util.UUID;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -22,6 +20,8 @@ import com.ferave.userservice.adapter.in.rest.dto.user.UserResponseDto;
 import com.ferave.userservice.adapter.in.rest.mapper.UserRestMapper;
 import com.ferave.userservice.application.user.command.RegisterUserCommand;
 import com.ferave.userservice.application.user.command.UpdateUserCommand;
+import com.ferave.userservice.application.user.common.PageQuery;
+import com.ferave.userservice.application.user.common.PageResult;
 import com.ferave.userservice.application.user.port.in.DeleteUserUseCase;
 import com.ferave.userservice.application.user.port.in.GetUserByIdUseCase;
 import com.ferave.userservice.application.user.port.in.GetUsersUseCase;
@@ -36,17 +36,17 @@ import jakarta.validation.Valid;
 public class UserRestController {
 
     private final RegisterUserUseCase registerUserUseCase;
-    private final GetUsersUseCase findUsersUseCase;
+    private final GetUsersUseCase getUsersUseCase;
     private final GetUserByIdUseCase findUserUseCase;
     private final UpdateUserUseCase updateUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
     private final UserRestMapper userRestMapper;
 
-    public UserRestController(RegisterUserUseCase registerUserUseCase, GetUsersUseCase findUsersUseCase,
-            GetUserByIdUseCase findUserUseCase, UpdateUserUseCase updateUserUseCase, DeleteUserUseCase deleteUserUseCase,
-            UserRestMapper userRestMapper) {
+    public UserRestController(RegisterUserUseCase registerUserUseCase, GetUsersUseCase getUsersUseCase,
+            GetUserByIdUseCase findUserUseCase, UpdateUserUseCase updateUserUseCase,
+            DeleteUserUseCase deleteUserUseCase, UserRestMapper userRestMapper) {
         this.registerUserUseCase = registerUserUseCase;
-        this.findUsersUseCase = findUsersUseCase;
+        this.getUsersUseCase = getUsersUseCase;
         this.findUserUseCase = findUserUseCase;
         this.updateUserUseCase = updateUserUseCase;
         this.deleteUserUseCase = deleteUserUseCase;
@@ -77,8 +77,8 @@ public class UserRestController {
 
     @GetMapping
     @PreAuthorize ("hasRole('ADMIN')")
-    public ResponseEntity<Page<UserResult>> findAllUsers(Pageable pageable){
-        Page<UserResult> findAll = findUsersUseCase.getUserById(pageable);
+    public ResponseEntity<PageResult<UserResult>> findAllUsers(PageQuery pageQuery){
+        PageResult<UserResult> findAll = getUsersUseCase.getUsers(pageQuery);
         return ResponseEntity
                 .ok()
                 .body(findAll);
